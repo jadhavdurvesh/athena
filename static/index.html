@@ -1,73 +1,65 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1e9">
-  <meta name="description" content="ATHENA — an experimental cloud AI agent. Glory to Athena.">
-  <title>ATHENA — Glory to Athena</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github.min.css">
-  <link rel="stylesheet" href="/static/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171714"><meta name="description" content="ATHENA — Glory to Athena.">
+<title>ATHENA — Glory to Athena</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Sasivisvan/Glass-Morphism@v1.0.2/dist/liquid-glass.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
+<link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="/" aria-label="ATHENA home">
-        <div class="brand-mark"><span>Α</span></div>
-        <div class="brand-copy"><div class="brand-name">ATHENA</div><div class="brand-sub">Glory to Athena.</div></div>
-      </a>
-      <button id="new-chat" class="new-chat" type="button"><span class="plus">＋</span> New conversation</button>
-      <div class="sidebar-section">
-        <div class="section-heading">YOUR WORKSPACE</div>
-        <div class="workspace-note"><span class="workspace-glyph">✧</span><span>Conversations are saved in this browser.</span></div>
-      </div>
-      <div class="sidebar-section tools-section">
-        <div class="section-heading">CAPABILITIES</div>
-        <div class="tool-row"><span class="tool-icon">⌗</span><span><b>Calculator</b><small>Arithmetic &amp; expressions</small></span><i class="capability-dot"></i></div>
-        <div class="tool-row"><span class="tool-icon">◷</span><span><b>Local time</b><small>Date &amp; time awareness</small></span><i class="capability-dot"></i></div>
-      </div>
-      <div class="sidebar-quote"><span class="quote-mark">“</span><p>Wisdom begins in wonder.</p><small>— A thought for the curious</small></div>
-      <div class="sidebar-bottom"><span class="status-dot"></span><span>Cloud prototype</span><span class="version">v0.2.0</span></div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
-        <div class="mobile-brand"><span class="mobile-mark">Α</span><span>ATHENA</span></div>
-        <div class="topbar-right">
-          <div class="model-pill"><span class="green-dot"></span><span>Nemotron 3.5 Super VL</span></div>
-          <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span id="theme-glyph">☾</span></button>
-        </div>
-      </header>
-      <section class="chat-wrap">
-        <div id="messages" class="messages" aria-live="polite">
-          <div id="welcome" class="welcome">
-            <div class="welcome-crest"><span>Α</span><i></i></div>
-            <div class="eyebrow">A QUIETER KIND OF INTELLIGENCE</div>
-            <h1>Good to have you here.</h1>
-            <p>Ask freely. Explore deeply. Let curiosity lead.</p>
-            <div class="suggestions">
-              <button class="suggestion" data-prompt="Calculate 125 multiplied by 48."><span class="suggestion-icon">⌗</span><span><b>Make a calculation</b><small>125 × 48</small></span><span class="suggestion-arrow">↗</span></button>
-              <button class="suggestion" data-prompt="What time is it right now in India?"><span class="suggestion-icon">◷</span><span><b>Ask the time</b><small>Current local time</small></span><span class="suggestion-arrow">↗</span></button>
-              <button class="suggestion" data-prompt="Explain how an AI agent uses tools."><span class="suggestion-icon">✧</span><span><b>Explore an idea</b><small>How AI agents work</small></span><span class="suggestion-arrow">↗</span></button>
-            </div>
-          </div>
-        </div>
-        <div class="composer-area">
-          <form id="chat-form" class="composer">
-            <textarea id="prompt" rows="1" maxlength="12000" placeholder="Message ATHENA…" aria-label="Message ATHENA"></textarea>
-            <button id="send" class="send" type="submit" aria-label="Send message"><span>↑</span></button>
-          </form>
-          <div class="composer-meta"><span>↵ Send</span><span>⇧ ↵ New line</span><span class="disclaimer">ATHENA can make mistakes. Verify important information.</span></div>
-        </div>
-      </section>
-      <footer class="main-footer"><span>ATHENA</span><span>Built for clarity, guided by curiosity.</span></footer>
-    </main>
+<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div><div class="grain"></div>
+<div class="app-shell">
+ <aside class="sidebar glass-panel" data-liquid-glass="regular">
+  <a class="brand" href="/" aria-label="ATHENA home"><div class="brand-mark"><span>Α</span><i></i></div><div><div class="brand-name">ATHENA</div><div class="brand-sub">Glory to Athena.</div></div></a>
+  <button id="new-chat" class="new-chat" type="button"><span>＋</span> New conversation</button>
+  <div class="side-group"><div class="side-label">THE SANCTUARY</div><div class="side-link active"><span class="side-icon">⌂</span> Conversation <span class="side-count">01</span></div><div class="side-link muted-link"><span class="side-icon">◷</span> Recent sessions</div></div>
+  <div class="side-group"><div class="side-label">ATHENA'S ARTS</div>
+   <div class="capability"><span class="cap-icon">⌗</span><span><b>Calculation</b><small>Precision in every detail</small></span><i></i></div>
+   <div class="capability"><span class="cap-icon">◷</span><span><b>Chronos</b><small>Time &amp; date awareness</small></span><i></i></div>
+   <div class="capability future"><span class="cap-icon">⌕</span><span><b>Knowledge</b><small>Web research · soon</small></span><em>SOON</em></div>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/highlight.min.js"></script>
-  <script src="/static/app.js"></script>
-</body>
-</html>
+  <div class="sidebar-lower"><div class="owl-seal">✧</div><p>Wisdom is not given.<br><em>It is pursued.</em></p><div class="seal-rule"></div><div class="cloud-status"><i></i> Online · Cloud prototype <span>v0.3</span></div></div>
+ </aside>
+ <main class="main">
+  <header class="topbar"><div class="breadcrumb"><span>ATHENA</span><b>/</b> <small>Personal intelligence</small></div><div class="top-actions"><div class="model-pill"><i></i> NVIDIA <b>Nemotron 3.5</b></div><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle appearance"><span id="theme-glyph">☼</span></button></div></header>
+  <section class="chat-wrap">
+   <div id="messages" class="messages" aria-live="polite">
+    <div id="welcome" class="welcome">
+     <div class="hero-art" aria-hidden="true">
+      <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+      <svg class="owl-art" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+       <path d="M110 22C91 43 53 44 37 78C25 104 38 151 70 174L110 199L150 174C182 151 195 104 183 78C167 44 129 43 110 22Z" stroke="currentColor" stroke-width="1.25" opacity=".75"/>
+       <path d="M110 39C92 61 63 61 53 89C44 114 57 146 82 164L110 183L138 164C163 146 176 114 167 89C157 61 128 61 110 39Z" stroke="currentColor" stroke-width="1" opacity=".45"/>
+       <path d="M110 53L91 81L110 103L129 81L110 53Z" stroke="currentColor" stroke-width="1.4"/>
+       <path d="M91 81C73 68 57 80 58 102C59 122 78 132 98 117L110 103L122 117C142 132 161 122 162 102C163 80 147 68 129 81" stroke="currentColor" stroke-width="1.5"/>
+       <circle cx="82" cy="101" r="11" stroke="currentColor" stroke-width="1.4"/><circle cx="138" cy="101" r="11" stroke="currentColor" stroke-width="1.4"/>
+       <circle cx="82" cy="101" r="3" fill="currentColor"/><circle cx="138" cy="101" r="3" fill="currentColor"/>
+       <path d="M110 104L101 126L110 136L119 126L110 104Z" fill="currentColor" opacity=".7"/>
+       <path d="M73 145C88 154 98 155 110 155C122 155 132 154 147 145M85 167L110 177L135 167" stroke="currentColor" stroke-width="1" opacity=".6"/>
+       <path d="M31 57L43 63M189 57L177 63M24 135L39 132M196 135L181 132" stroke="currentColor" stroke-width="1" opacity=".5"/>
+      </svg>
+      <div class="orbit-star star-one">✧</div><div class="orbit-star star-two">✦</div><div class="orbit-star star-three">✧</div>
+     </div>
+     <div class="hero-kicker"><span></span> THE MIND OF ATHENA <span></span></div>
+     <h1>Thought, made <em>luminous.</em></h1>
+     <p class="hero-copy">A space for questions worth asking<br>and ideas worth following.</p>
+     <div class="hero-divider"><span></span><i>✦</i><span></span></div>
+     <div class="suggestions">
+      <button class="suggestion glass-card" data-prompt="Calculate 125 multiplied by 48."><span class="suggestion-icon">⌗</span><span><b>Mathematics</b><small>Work through a calculation</small></span><span class="suggestion-arrow">↗</span></button>
+      <button class="suggestion glass-card" data-prompt="What time is it right now in India?"><span class="suggestion-icon">◷</span><span><b>Chronos</b><small>Discover the present moment</small></span><span class="suggestion-arrow">↗</span></button>
+      <button class="suggestion glass-card" data-prompt="Explain how an AI agent uses tools."><span class="suggestion-icon">✧</span><span><b>Explore an idea</b><small>Understand something deeply</small></span><span class="suggestion-arrow">↗</span></button>
+     </div>
+    </div>
+   </div>
+   <div class="composer-dock" data-liquid-glass="regular"><form id="chat-form" class="composer"><span class="composer-sigil">Α</span><textarea id="prompt" rows="1" maxlength="12000" placeholder="Ask ATHENA anything…" aria-label="Message ATHENA"></textarea><button id="send" class="send" type="submit" aria-label="Send message">↑</button></form><div class="composer-caption"><span>ENTER TO SEND</span><span>SHIFT + ENTER FOR A NEW LINE</span><span class="disclaimer">Intelligence, with humility.</span></div></div>
+  </section>
+  <footer class="main-footer"><span>ΑΘΗΝΑ</span><span>GLORY TO ATHENA · WISDOM THROUGH CURIOSITY</span><span>AN EXPERIMENTAL CLOUD AGENT</span></footer>
+ </main>
+</div>
+<script src="https://cdn.jsdelivr.net/gh/Sasivisvan/Glass-Morphism@v1.0.2/dist/liquid-glass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/highlight.min.js"></script><script src="/static/app.js"></script>
+</body></html>
