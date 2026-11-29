@@ -1,137 +1,108 @@
 # ATHENA
 
-**Glory to Athena.**
-
-ATHENA is an experimental cloud AI agent. The first milestone connects a browser chat interface to NVIDIA's hosted Nemotron model through an OpenAI-compatible API.
-
-## v0.1.0 scope
-
-- Browser-based chat UI.
-- NVIDIA Nemotron 3.5 Super VL hosted inference.
-- Server-side NVIDIA API key handling.
-- Tool calling with two tools: arithmetic calculator and configured local clock.
-- Short conversation history stored in the user's browser.
-- Health endpoint for Render deployment.
+**Glory to Athena.** Personal intelligence workspace with NVIDIA-first hosted inference, specialist-agent orchestration and optional external model routing.
 
 ## Architecture
 
-```text
-Browser
-  │ HTTPS
-  ▼
-ATHENA web app (Flask on Render)
-  │ OpenAI-compatible chat completions
-  ▼
-NVIDIA API Catalog
-  │
-  ▼
-nvidia/nemotron-3.5-super-vl-120b-a12b
+```
+Browser UI
+  | HTTPS
+  v
+Flask API on Render (free-friendly orchestration)
+  |-- Provider adapters: NVIDIA NIM/API Catalog + optional OpenRouter
+  |-- ATHENA agent council: parallel specialists + synthesis
+  |-- Tool registry: restricted calculator, local clock
+  |-- File extraction: PDF / DOCX / TXT / MD / CSV / JSON
+  |-- Optional Tavily web research
+  |-- Capability registry and execution traces
+  v
+Hosted model APIs (inference is not run on Render)
 ```
 
-ATHENA's application server runs on Render. Model inference runs on NVIDIA's hosted endpoint. No model weights are downloaded or run on the Render instance.
+## What is implemented
 
-## Requirements
+- NVIDIA hosted chat completions through the OpenAI-compatible API.
+- Optional OpenRouter provider adapter. It is only available after adding `OPENROUTER_API_KEY` in Render.
+- Multi-agent council: Strategist, Analyst, Engineer and Critic can run in parallel; ATHENA synthesizes their contributions.
+- Model catalogue and provider configuration endpoints.
+- Execution trace endpoint for recent council runs (in-memory, resets on restart).
+- Restricted calculator and timezone-aware clock tools.
+- Text extraction from PDF, DOCX, TXT, Markdown, CSV and JSON uploads (8 MB max).
+- Optional Tavily web search adapter, activated only with `TAVILY_API_KEY`.
+- Capability registry explicitly reports unavailable integrations.
+- Browser UI, projects and local workspace remain supported.
 
-- A GitHub account and this repository.
-- An NVIDIA API key with access to the model endpoint.
-- A Render account.
+## NVIDIA ecosystem integration status
 
-## Deploy on Render using the browser
+| NVIDIA capability | Status in this deployment | Notes |
+|---|---|---|
+| NVIDIA hosted Nemotron inference | Implemented | Uses your existing NVIDIA API key and model endpoint. |
+| NVIDIA model catalogue | Partial | Curated model metadata; verify availability and quotas in NVIDIA API Catalog. |
+| Nemotron Embed / Rerank | Not connected | Separate retrieval/reranking API adapters and endpoint credentials/configuration required. |
+| Nemotron Parse | Not connected | Separate model endpoint; current file support is text extraction only. |
+| Nemotron Transcribe / Riva | Not connected | Separate speech endpoints and UI/audio pipeline required. |
+| NVIDIA NIM self-hosting | Not deployed | GPU-backed container runtime required; not suitable for Render Free. |
+| NeMo Fabric | Optional, not installed | Fabric is a harness adapter/runtime interface; ATHENA's native council currently handles scheduling. |
+| NeMo Relay | Not installed | Runtime telemetry/control integration; does not itself orchestrate agents. |
+| NeMo Helix | Not installed | Separate control-plane deployment for evaluation, optimization, security and agent lifecycle. |
+| NeMo Guardrails | Planned | Needs dedicated installation, policies and validation tests. |
+| NeMo Retriever | Planned | Requires embedding/reranking and indexing pipeline configuration. |
+| NVIDIA Blueprints | Reference architecture only | Blueprints are deployable/reference workflows, not a single hosted API toggle. |
 
-### 1. Connect the repository
+The NVIDIA API Catalog changes over time. A model appearing in the catalogue does not guarantee that its endpoint is enabled for your account, free, or compatible with the chat-completions API. Check the individual model card and endpoint contract before enabling it.
 
-1. Open https://dashboard.render.com/.
-2. Sign in and choose **New → Blueprint**.
-3. Connect GitHub if prompted and select `jadhavdurvesh/athena`.
-4. Render reads `render.yaml`. Review the service named `athena` and choose the Free instance where prompted.
-5. Apply the Blueprint.
+## API routes
 
-Alternatively, create **New → Web Service**, connect this repository and use:
-- Runtime: Python
-- Build command: `pip install -r requirements.txt`
-- Start command: `gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
-- Instance type: Free
-- Health check path: `/health`
+- `GET /health` — health and configured providers.
+- `GET /api/capabilities` — live integration status and specialist definitions.
+- `GET /api/models` — curated model catalogue and provider configuration.
+- `POST /api/chat` — single assistant conversation.
+- `POST /api/council` — parallel multi-agent run and final synthesis.
+- `GET /api/traces` — recent in-memory agent execution events.
+- `POST /api/research` — optional Tavily search.
+- `POST /api/files/extract` — extract supported text documents.
 
-### 2. Add your NVIDIA API key
+## Render deployment
 
-In Render, open the ATHENA service → **Environment** and add:
+Keep the existing Render service. Set:
 
-| Key | Value |
+| Variable | Required |
 |---|---|
-| `NVIDIA_API_KEY` | Your private NVIDIA API key |
-| `NVIDIA_MODEL` | `nvidia/nemotron-3.5-super-vl-120b-a12b` |
-| `APP_TIMEZONE` | `Asia/Kolkata` |
-| `NVIDIA_REASONING_EFFORT` | `low` |
+| `NVIDIA_API_KEY` | Yes |
+| `NVIDIA_MODEL` | Optional; default is current ATHENA model |
+| `APP_TIMEZONE` | Optional; default Asia/Kolkata |
+| `NVIDIA_REASONING_EFFORT` | Optional; default low |
+| `OPENROUTER_API_KEY` | Optional |
+| `OPENROUTER_MODEL` | Optional |
+| `TAVILY_API_KEY` | Optional |
+| `APP_PUBLIC_URL` | Optional |
 
-Save changes and redeploy if Render does not automatically restart the service.
-
-Get the model API key from https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b. Never put the key in frontend JavaScript, a committed file, screenshots, or a public issue.
-
-### 3. Test
-
-Open your Render URL:
-- `https://YOUR-SERVICE.onrender.com/`
-
-Then try:
-- `Hello ATHENA. Introduce yourself.`
-- `Calculate 125 multiplied by 48.`
-- `What time is it right now?`
-
-The health endpoint is:
-- `https://YOUR-SERVICE.onrender.com/health`
-
-Expected response:
-
-```json
-{
-  "ok": true,
-  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
-}
+Deploy command remains:
+```bash
+pip install -r requirements.txt
+gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
 ```
 
-## Local development (optional)
+Do not put provider API keys in frontend code or commit them to Git.
 
-Local development is not required for deployment.
+## Free-tier constraints and security
+
+- Render Free sleeps when idle and its local filesystem is ephemeral.
+- Agent traces are in-memory and reset on restart; this is not a durable audit log.
+- Projects and browser conversation history remain browser-local until an authenticated persistent database is implemented.
+- Parallel agent runs multiply inference requests and may encounter provider rate limits or quotas.
+- OpenRouter is optional and not free by default; costs depend on the selected model.
+- Tavily is optional and subject to its own plan and quotas.
+- No arbitrary shell, Python execution, browser control or external app actions are exposed to model tools.
+- File extraction does not perform OCR, image understanding or execute document content.
+- This is an experimental single-user prototype, not hardened multi-tenant production software.
+
+## Local development
 
 ```bash
 python -m venv .venv
-# Windows PowerShell:
-.venv\\Scripts\\Activate.ps1
-# macOS/Linux:
-# source .venv/bin/activate
-
+# Windows: .venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
 cp .env.example .env
-# Edit .env and set NVIDIA_API_KEY
 python app.py
 ```
-
-Open http://127.0.0.1:10000.
-
-## Free hosting notes
-
-Render Free web services sleep after 15 minutes without inbound traffic and may take about a minute to wake on the next request. Their local filesystem is ephemeral. The chat history in this version is stored in browser localStorage, so it is not a shared account-based history and is not stored on the server.
-
-NVIDIA's free API endpoint access, quotas, model availability and terms are controlled by NVIDIA and can change. Render hosting being free does not make NVIDIA inference unlimited.
-
-## Current limitations
-
-- No web search.
-- No PDF or file uploads.
-- No authentication or user accounts.
-- No shared server-side persistent memory.
-- Browser history is local to that browser/device.
-- Tool execution is restricted to the two built-in tools.
-
-## Security notes
-
-- NVIDIA credentials are read only from the server environment.
-- The browser never receives the NVIDIA key.
-- Client-supplied tool calls are not accepted; tool execution is decided and handled server-side.
-- Arithmetic is parsed with a restricted AST evaluator and does not use Python `eval`.
-- This is an experimental prototype, not a hardened multi-user production service.
-
-## License
-
-No license has been added yet. All rights remain with the repository owner until a license is chosen.

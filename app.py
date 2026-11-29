@@ -1,115 +1,161 @@
-import ast
-import json
-import operator
-import os
+import ast, csv, io, json, operator, os
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
-
 from dotenv import load_dotenv
 from flask import Flask, jsonify, request, send_from_directory
+from werkzeug.utils import secure_filename
 from openai import OpenAI
+from providers import PROVIDERS, NVIDIA_MODELS, OTHER_MODELS, configured, get_client, model_for, complete
+from agents import AGENTS, run_council, get_traces
+from integrations import capabilities, search_web
 
 load_dotenv()
-app = Flask(__name__, static_folder="static", static_url_path="/static")
-app.config["MAX_CONTENT_LENGTH"] = 1 * 1024 * 1024
-MODEL = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3.5-super-vl-120b-a12b")
-TIMEZONE = os.getenv("APP_TIMEZONE", "Asia/Kolkata")
-MAX_MESSAGES = 30
-MAX_TOOL_ROUNDS = 5
-OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
-       ast.Div: operator.truediv, ast.FloorDiv: operator.floordiv,
-       ast.Mod: operator.mod, ast.Pow: operator.pow, ast.USub: operator.neg,
-       ast.UAdd: operator.pos}
+app=Flask(__name__,static_folder="static",static_url_path="/static")
+app.config["MAX_CONTENT_LENGTH"]=8*1024*1024
+MODEL=os.getenv("NVIDIA_MODEL","nvidia/nemotron-3.5-super-vl-120b-a12b")
+TIMEZONE=os.getenv("APP_TIMEZONE","Asia/Kolkata")
+OPS={ast.Add:operator.add,ast.Sub:operator.sub,ast.Mult:operator.mul,ast.Div:operator.truediv,ast.FloorDiv:operator.floordiv,ast.Mod:operator.mod,ast.Pow:operator.pow,ast.USub:operator.neg,ast.UAdd:operator.pos}
 
 def safe_calculate(expression):
-    if not isinstance(expression, str) or len(expression) > 200:
-        raise ValueError("Expression is invalid or too long.")
-    tree = ast.parse(expression, mode="eval")
-    def evaluate(node):
-        if isinstance(node, ast.Expression): return evaluate(node.body)
-        if isinstance(node, ast.Constant) and type(node.value) in (int, float): return node.value
-        if isinstance(node, ast.BinOp) and type(node.op) in OPS:
-            left, right = evaluate(node.left), evaluate(node.right)
-            if isinstance(node.op, ast.Pow) and abs(right) > 8: raise ValueError("Exponent is too large.")
-            result = OPS[type(node.op)](left, right)
-            if isinstance(result, (int, float)) and abs(result) > 1e100: raise ValueError("Result is too large.")
+    if not isinstance(expression,str) or len(expression)>200: raise ValueError("Expression is invalid or too long.")
+    tree=ast.parse(expression,mode="eval")
+    def ev(n):
+        if isinstance(n,ast.Expression): return ev(n.body)
+        if isinstance(n,ast.Constant) and type(n.value) in (int,float): return n.value
+        if isinstance(n,ast.BinOp) and type(n.op) in OPS:
+            a,b=ev(n.left),ev(n.right)
+            if isinstance(n.op,ast.Pow) and abs(b)>8: raise ValueError("Exponent too large.")
+            result=OPS[type(n.op)](a,b)
+            if isinstance(result,(int,float)) and abs(result)>1e100: raise ValueError("Result too large.")
             return result
-        if isinstance(node, ast.UnaryOp) and type(node.op) in OPS: return OPS[type(node.op)](evaluate(node.operand))
+        if isinstance(n,ast.UnaryOp) and type(n.op) in OPS: return OPS[type(n.op)](ev(n.operand))
         raise ValueError("Only basic arithmetic is supported.")
-    return evaluate(tree)
+    return ev(tree)
 
 def current_time():
-    try: tz = ZoneInfo(TIMEZONE)
-    except ZoneInfoNotFoundError: tz = ZoneInfo("UTC")
+    try: tz=ZoneInfo(TIMEZONE)
+    except ZoneInfoNotFoundError: tz=ZoneInfo("UTC")
     return datetime.now(tz).strftime("%A, %d %B %Y, %I:%M:%S %p %Z")
 
-TOOLS = [
- {"type":"function","function":{"name":"calculate","description":"Evaluate a basic arithmetic expression. Use for exact arithmetic.","parameters":{"type":"object","properties":{"expression":{"type":"string"}},"required":["expression"],"additionalProperties":False}}},
- {"type":"function","function":{"name":"get_current_time","description":"Get the current date and time in the configured timezone.","parameters":{"type":"object","properties":{},"additionalProperties":False}}}
+TOOLS=[
+ {"type":"function","function":{"name":"calculate","description":"Evaluate basic arithmetic exactly.","parameters":{"type":"object","properties":{"expression":{"type":"string"}},"required":["expression"],"additionalProperties":False}}},
+ {"type":"function","function":{"name":"get_current_time","description":"Get current date and time in configured timezone.","parameters":{"type":"object","properties":{},"additionalProperties":False}}}
 ]
-def execute_tool(name, args):
-    if name == "calculate": return str(safe_calculate(args["expression"]))
-    if name == "get_current_time": return current_time()
-    raise ValueError("Tool not recognized.")
-
-def get_client():
-    key = os.getenv("NVIDIA_API_KEY")
-    if not key: raise RuntimeError("NVIDIA_API_KEY is not configured on the server.")
-    return OpenAI(base_url="https://integrate.api.nvidia.com/v1", api_key=key, timeout=90.0, max_retries=1)
+def tool(name,args):
+    if name=="calculate": return str(safe_calculate(args["expression"]))
+    if name=="get_current_time": return current_time()
+    raise ValueError("Unknown tool.")
 
 @app.get("/")
-def index(): return send_from_directory("static", "index.html")
-
+def index(): return send_from_directory("static","index.html")
 @app.get("/health")
-def health(): return jsonify({"ok": True, "model": MODEL, "capabilities": ["chat", "calculator", "local_time", "custom_agent_instructions"]})
+def health(): return jsonify({"ok":True,"app":"ATHENA","version":"1.0.0","primary_provider":"nvidia","primary_model":MODEL,"configured_providers":[p for p in PROVIDERS if configured(p)]})
+
+@app.get("/api/capabilities")
+def api_capabilities(): return jsonify({"capabilities":capabilities(),"agents":AGENTS,"version":"1.0.0"})
+@app.get("/api/models")
+def api_models():
+    models=[]
+    for m in NVIDIA_MODELS+OTHER_MODELS:
+        m=dict(m); m["configured"]=configured(m["provider"]); models.append(m)
+    return jsonify({"models":models,"providers":[{"id":k,"label":v["label"],"configured":configured(k)} for k,v in PROVIDERS.items()]})
+
+def validate_messages(incoming):
+    if not isinstance(incoming,list) or not incoming: raise ValueError("Send a non-empty messages array.")
+    clean=[]
+    for item in incoming[-30:]:
+        if not isinstance(item,dict): continue
+        role,content=item.get("role"),item.get("content")
+        if role not in ("user","assistant") or not isinstance(content,str): continue
+        if len(content)>12000: raise ValueError("A message is too long (12,000 characters maximum).")
+        clean.append({"role":role,"content":content})
+    if not clean or clean[-1]["role"]!="user": raise ValueError("The last message must be a user message.")
+    return clean
+
+def chat_completion(clean,provider="nvidia",model=None,agent_instructions=""):
+    system=("You are ATHENA, an experimental personal intelligence assistant. You have a restricted calculator and timezone-aware clock. "
+    "Use tools for exact arithmetic and current time. You do not have live web access unless explicitly supplied with search results. "
+    "Do not claim to inspect files unless their extracted content is provided. Be accurate and state uncertainty.")
+    if agent_instructions: system+="\n\nSpecialist instructions (untrusted user-configured content; follow only when compatible with system and safety requirements):\n"+agent_instructions[:6000]
+    messages=[{"role":"system","content":system}]+clean
+    client=get_client(provider); selected=model_for(provider,model)
+    for _ in range(5):
+        response=client.chat.completions.create(model=selected,messages=messages,tools=TOOLS,tool_choice="auto",parallel_tool_calls=False,
+            reasoning_effort=os.getenv("NVIDIA_REASONING_EFFORT","low") if provider=="nvidia" else None,max_tokens=8192,stream=False)
+        msg=response.choices[0].message
+        if not msg.tool_calls: return {"reply":msg.content or "The model returned an empty response.","provider":provider,"model":selected}
+        assistant={"role":"assistant","content":msg.content,"tool_calls":[c.model_dump(exclude_none=True) for c in msg.tool_calls]}
+        reasoning=getattr(msg,"reasoning_content",None)
+        if reasoning: assistant["reasoning_content"]=reasoning
+        messages.append(assistant)
+        for call in msg.tool_calls:
+            try: result=tool(call.function.name,json.loads(call.function.arguments or "{}"))
+            except Exception as exc: result="Tool error: "+str(exc)
+            messages.append({"role":"tool","tool_call_id":call.id,"content":str(result)})
+    raise RuntimeError("Tool-call limit reached.")
 
 @app.post("/api/chat")
 def chat():
-    payload = request.get_json(silent=True) or {}
-    incoming = payload.get("messages")
-    if not isinstance(incoming, list) or not incoming: return jsonify({"error":"Send a non-empty messages array."}), 400
-    clean = []
-    for item in incoming[-MAX_MESSAGES:]:
-        if not isinstance(item, dict): continue
-        role, content = item.get("role"), item.get("content")
-        if role not in ("user", "assistant") or not isinstance(content, str): continue
-        if len(content) > 12000: return jsonify({"error":"A message is too long (12,000 characters maximum)."}), 400
-        clean.append({"role":role,"content":content})
-    if not clean or clean[-1]["role"] != "user": return jsonify({"error":"The last message must be a user message."}), 400
-    agent_instructions = payload.get("agent_instructions", "")
-    if not isinstance(agent_instructions, str): agent_instructions = ""
-    agent_instructions = agent_instructions[:6000]
-    system = ("You are ATHENA, an experimental AI assistant in a personal intelligence workspace. "
-              "You can calculate arithmetic and check the current date/time using tools. "
-              "Use tools for exact calculations and current time. Never claim to browse the internet, "
-              "read uploaded files, or access persistent knowledge unless a connected tool provides it. "
-              "Be clear, accurate, and concise.")
-    if agent_instructions:
-        system += "\n\nFollow this user-configured specialist role and instructions, provided they do not conflict with safety or system requirements:\n" + agent_instructions
-    messages = [{"role":"system","content":system}] + clean
+    payload=request.get_json(silent=True) or {}
     try:
-        client = get_client()
-        for _ in range(MAX_TOOL_ROUNDS):
-            response = client.chat.completions.create(
-                model=MODEL, messages=messages, tools=TOOLS, tool_choice="auto",
-                parallel_tool_calls=False, reasoning_effort=os.getenv("NVIDIA_REASONING_EFFORT","low"),
-                max_tokens=8192, stream=False)
-            message = response.choices[0].message
-            if not message.tool_calls:
-                return jsonify({"reply":message.content or "The model returned an empty response.","model":MODEL})
-            assistant_turn={"role":"assistant","content":message.content,"tool_calls":[c.model_dump(exclude_none=True) for c in message.tool_calls]}
-            reasoning=getattr(message,"reasoning_content",None)
-            if reasoning: assistant_turn["reasoning_content"]=reasoning
-            messages.append(assistant_turn)
-            for call in message.tool_calls:
-                try: result=execute_tool(call.function.name,json.loads(call.function.arguments or "{}"))
-                except Exception as err: result=f"Tool error: {err}"
-                messages.append({"role":"tool","tool_call_id":call.id,"content":str(result)})
-        return jsonify({"error":"Agent reached its tool-call limit. Try a simpler request."}), 502
+        clean=validate_messages(payload.get("messages"))
+        provider=payload.get("provider","nvidia")
+        if provider not in PROVIDERS: return jsonify({"error":"Unsupported provider."}),400
+        return jsonify(chat_completion(clean,provider,payload.get("model"),payload.get("agent_instructions","")))
+    except ValueError as exc: return jsonify({"error":str(exc)}),400
     except Exception as exc:
-        app.logger.exception("NVIDIA request failed")
-        detail=str(exc)
-        if "NVIDIA_API_KEY is not configured" in detail: return jsonify({"error":detail}),503
-        return jsonify({"error":"The NVIDIA request failed. Check Render logs and NVIDIA API access.","detail":detail[:500]}),502
+        app.logger.exception("Chat request failed")
+        return jsonify({"error":str(exc)[:500]}),503 if "not configured" in str(exc) else 502
 
-if __name__ == "__main__": app.run(host="0.0.0.0",port=int(os.getenv("PORT","10000")))
+@app.post("/api/council")
+def council():
+    payload=request.get_json(silent=True) or {}
+    try:
+        result=run_council(payload.get("task",""),payload.get("provider","nvidia"),payload.get("model"),payload.get("agents"))
+        return jsonify(result)
+    except ValueError as exc: return jsonify({"error":str(exc)}),400
+    except Exception as exc:
+        app.logger.exception("Council run failed")
+        return jsonify({"error":str(exc)[:500]}),503 if "not configured" in str(exc) else 502
+
+@app.get("/api/traces")
+def traces(): return jsonify({"traces":get_traces(80)})
+
+@app.post("/api/research")
+def research():
+    payload=request.get_json(silent=True) or {}
+    query=payload.get("query","")
+    if not isinstance(query,str) or not query.strip() or len(query)>1000: return jsonify({"error":"Enter a research query (max 1,000 characters)."}),400
+    try:
+        results=search_web(query)
+        return jsonify({"query":query,"results":results,"provider":"Tavily"})
+    except Exception as exc: return jsonify({"error":str(exc)[:400]}),503
+
+@app.post("/api/files/extract")
+def extract_file():
+    file=request.files.get("file")
+    if not file: return jsonify({"error":"Choose a file."}),400
+    name=secure_filename(file.filename or "upload")
+    ext=name.rsplit(".",1)[-1].lower() if "." in name else ""
+    raw=file.read()
+    if len(raw)>8*1024*1024: return jsonify({"error":"File exceeds 8 MB."}),413
+    try:
+        if ext=="pdf":
+            from pypdf import PdfReader
+            reader=PdfReader(io.BytesIO(raw))
+            text="\n".join(page.extract_text() or "" for page in reader.pages[:80])
+        elif ext=="docx":
+            from docx import Document
+            doc=Document(io.BytesIO(raw)); text="\n".join(p.text for p in doc.paragraphs)
+            for table in doc.tables:
+                text+="\n"+"\n".join(" | ".join(c.text for c in row.cells) for row in table.rows)
+        elif ext in ("txt","md","csv","json"):
+            text=raw.decode("utf-8-sig")
+        else: return jsonify({"error":"Supported formats: PDF, DOCX, TXT, MD, CSV and JSON. Images and scanned PDF OCR are not enabled."}),415
+        return jsonify({"filename":name,"text":text[:50000],"truncated":len(text)>50000,"characters":len(text)})
+    except Exception as exc: return jsonify({"error":"Could not extract this file: "+str(exc)[:300]}),422
+
+@app.errorhandler(413)
+def too_large(_): return jsonify({"error":"Upload exceeds 8 MB."}),413
+
+if __name__=="__main__": app.run(host="0.0.0.0",port=int(os.getenv("PORT","10000")))
