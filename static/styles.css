@@ -89,3 +89,25 @@ html[data-theme=dark] .orbit-node{background:#8cecff;box-shadow:0 0 16px #64e4ff
 html[data-theme=dark] .light-button{background:#b9f4f5;color:#08202b}
 html[data-theme=dark] .banner-link{color:#b5d7df}
 @media(max-width:760px){html[data-theme=dark] .sidebar{box-shadow:12px 0 40px #0008}}
+
+/* Fixed-viewport workspace: the application shell never scrolls as a page */
+html,body,.app-shell,.main{height:100dvh;min-height:0;overflow:hidden}
+.app-shell{grid-template-rows:minmax(0,1fr)}
+.main{min-height:0}
+.viewport{flex:1 1 auto;min-height:0;height:0;overflow:hidden;scrollbar-width:none;scrollbar-gutter:auto}
+.viewport::-webkit-scrollbar{display:none}
+.page{width:100%;max-width:none;height:100%;min-height:0;box-sizing:border-box;margin:0;padding:15px clamp(18px,2vw,30px) 14px;overflow:hidden}
+.page.active{display:flex;flex-direction:column;min-height:0}
+.page-head{flex:0 0 auto;margin-bottom:12px}
+.page-head h1{font-size:clamp(25px,2.4vw,34px);margin:4px 0}
+.page-head .lead{font-size:10px}
+.chat-provider-controls{flex:0 0 auto;margin:0 0 9px}
+.chat-layout{height:auto;min-height:0;flex:1 1 auto;overflow:hidden}
+.messages{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.composer-area{flex:0 0 auto}
+.main-footer{flex:0 0 37px;height:37px}
+@media(max-width:760px){
+ .page{padding:12px 12px 10px}
+ .chat-layout{min-height:0}
+ .page-head{margin-bottom:8px}
+}
