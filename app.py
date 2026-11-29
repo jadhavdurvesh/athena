@@ -194,7 +194,8 @@ def nvidia_rerank():
     except Exception as exc:
         app.logger.exception("Reranking request failed")
         return jsonify({"error":str(exc)[:400]}),502
-\n@app.errorhandler(413)
+
+@app.errorhandler(413)
 def too_large(_): return jsonify({"error":"Upload exceeds 8 MB."}),413
 
 if __name__=="__main__": app.run(host="0.0.0.0",port=int(os.getenv("PORT","10000")))

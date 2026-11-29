@@ -21,7 +21,10 @@ Hosted model APIs (inference is not run on Render)
 
 ## What is implemented
 
-- NVIDIA hosted chat completions through the OpenAI-compatible API.\n- NVIDIA Nemotron 3.5 Embed 1B hosted embedding endpoint adapter.\n- NVIDIA Nemotron 3.5 Rerank 8B hosted reranking endpoint adapter.\n- API routes: POST /api/nvidia/embed and POST /api/nvidia/rerank.
+- NVIDIA hosted chat completions through the OpenAI-compatible API.
+- NVIDIA Nemotron 3.5 Embed 1B hosted embedding endpoint adapter.
+- NVIDIA Nemotron 3.5 Rerank 8B hosted reranking endpoint adapter.
+- API routes: POST /api/nvidia/embed and POST /api/nvidia/rerank.
 - Optional OpenRouter provider adapter. It is only available after adding `OPENROUTER_API_KEY` in Render.
 - Multi-agent council: Strategist, Analyst, Engineer and Critic can run in parallel; ATHENA synthesizes their contributions.
 - Model catalogue and provider configuration endpoints.
@@ -38,7 +41,8 @@ Hosted model APIs (inference is not run on Render)
 |---|---|---|
 | NVIDIA hosted Nemotron inference | Implemented | Uses your existing NVIDIA API key and model endpoint. |
 | NVIDIA model catalogue | Partial | Curated model metadata; verify availability and quotas in NVIDIA API Catalog. |
-| Nemotron 3.5 Embed 1B | API adapter implemented | Hosted /v1/embeddings adapter; no vector database, indexing or persistent RAG store yet. |\n| Nemotron 3.5 Rerank 8B | API adapter implemented | Hosted NVIDIA retrieval reranking endpoint; no end-to-end RAG pipeline yet. |
+| Nemotron 3.5 Embed 1B | API adapter implemented | Hosted /v1/embeddings adapter; no vector database, indexing or persistent RAG store yet. |
+| Nemotron 3.5 Rerank 8B | API adapter implemented | Hosted NVIDIA retrieval reranking endpoint; no end-to-end RAG pipeline yet. |
 | Nemotron Parse | Not connected | Separate model endpoint; current file support is text extraction only. |
 | Nemotron Transcribe / Riva | GPU NIM required | Transcribe currently lists downloadable NIM, not a free hosted endpoint. |
 | NVIDIA NIM self-hosting | Not deployed | GPU-backed container runtime required; not suitable for Render Free. |
@@ -60,7 +64,9 @@ The NVIDIA API Catalog changes over time. A model appearing in the catalogue doe
 - `POST /api/council` — parallel multi-agent run and final synthesis.
 - `GET /api/traces` — recent in-memory agent execution events.
 - `POST /api/research` — optional Tavily search.
-- `POST /api/files/extract` — extract supported text documents.\n- `POST /api/nvidia/embed` — NVIDIA hosted embeddings.\n- `POST /api/nvidia/rerank` — NVIDIA hosted reranking.
+- `POST /api/files/extract` — extract supported text documents.
+- `POST /api/nvidia/embed` — NVIDIA hosted embeddings.
+- `POST /api/nvidia/rerank` — NVIDIA hosted reranking.
 
 ## Render deployment
 

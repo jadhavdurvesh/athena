@@ -18,7 +18,8 @@ PROVIDERS = {
 }
 NVIDIA_MODELS = [
     {"id":"nvidia/nemotron-3.5-super-vl-120b-a12b","name":"Nemotron 3.5 Super VL","kind":"reasoning + vision","provider":"nvidia","status":"configured-default"},
-    {"id":"nvidia/nemotron-3.5-bolt-e4b","name":"Nemotron 3.5 Bolt E4B","kind":"compact reasoning + tools","provider":"nvidia","status":"free-endpoint-listed"},\n    {"id":"nvidia/nemotron-3.5-lightning-30b-a3b","name":"Nemotron 3.5 Lightning 30B A3B","kind":"fast specialist model","provider":"nvidia","status":"downloadable-no-hosted-free-endpoint"},
+    {"id":"nvidia/nemotron-3.5-bolt-e4b","name":"Nemotron 3.5 Bolt E4B","kind":"compact reasoning + tools","provider":"nvidia","status":"free-endpoint-listed"},
+    {"id":"nvidia/nemotron-3.5-lightning-30b-a3b","name":"Nemotron 3.5 Lightning 30B A3B","kind":"fast specialist model","provider":"nvidia","status":"downloadable-no-hosted-free-endpoint"},
     {"id":"nvidia/nemotron-3.5-embed-1b","name":"Nemotron 3.5 Embed 1B","kind":"embeddings","provider":"nvidia","status":"hosted-api-listed"},
     {"id":"nvidia/nemotron-3.5-embed-8b","name":"Nemotron 3.5 Embed 8B","kind":"multimodal embeddings","provider":"nvidia","status":"separate-api"},
     {"id":"nvidia/nemotron-3.5-rerank-8b","name":"Nemotron 3.5 Rerank 8B","kind":"multimodal reranking","provider":"nvidia","status":"separate-api"},
