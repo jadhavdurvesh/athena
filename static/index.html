@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="ATHENA — an experimental cloud AI agent. Glory to Athena.">
+  <title>ATHENA — Glory to Athena</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="ATHENA home">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="brand-name">ATHENA</div>
+          <div class="brand-sub">Glory to Athena.</div>
+        </div>
+      </a>
+      <button id="new-chat" class="new-chat" type="button"><span aria-hidden="true">＋</span> New conversation</button>
+      <div class="sidebar-section">
+        <div class="section-label">AVAILABLE TOOLS</div>
+        <div class="tool-chip"><span>▦</span> Calculator</div>
+        <div class="tool-chip"><span>◷</span> Local time</div>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span>Cloud prototype</span>
+        <span class="version">v0.1.0</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand">ATHENA <span>· Glory to Athena.</span></div>
+        <div class="model-pill"><span class="green-dot"></span> Nemotron 3.5 Super VL</div>
+      </header>
+
+      <section class="chat-wrap">
+        <div id="messages" class="messages" aria-live="polite">
+          <div id="welcome" class="welcome">
+            <div class="welcome-symbol">Α</div>
+            <div class="eyebrow">ATHENA · EXPERIMENTAL INTELLIGENCE</div>
+            <h1>Glory to Athena.</h1>
+            <p>Your cloud-based AI agent, powered by NVIDIA Nemotron.</p>
+            <div class="suggestions">
+              <button class="suggestion" data-prompt="Calculate 125 multiplied by 48.">Calculate 125 × 48 <span>↗</span></button>
+              <button class="suggestion" data-prompt="What time is it right now?">Check the current time <span>↗</span></button>
+              <button class="suggestion" data-prompt="Explain how an AI agent uses tools.">Explore AI agents <span>↗</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-area">
+          <form id="chat-form" class="composer">
+            <textarea id="prompt" rows="1" maxlength="12000" placeholder="Message ATHENA…" aria-label="Message ATHENA"></textarea>
+            <button id="send" class="send" type="submit" aria-label="Send message">↑</button>
+          </form>
+          <div class="disclaimer">ATHENA is experimental. Verify important information. Web search and persistent server-side memory are not enabled.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
