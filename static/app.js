@@ -50,6 +50,15 @@ let momentumChart=null,compositionChart=null,lastCapabilities=[];
 const chartBase={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:"#252722",padding:10,cornerRadius:8}},scales:{x:{grid:{display:false},ticks:{color:"#888",font:{size:10}}},y:{beginAtZero:true,grid:{color:"rgba(130,130,120,.13)"},ticks:{color:"#888",precision:0,font:{size:10}}}}};
 function renderDashboard(){
  const open=state.tasks.filter(t=>!t.done).length,done=state.tasks.filter(t=>t.done).length,total=state.tasks.length;
+ const taskPct=total?Math.round(done/total*100):0;
+ const projectsWithTasks=state.projects.filter(p=>state.tasks.some(t=>t.project===p.id)).length;
+ const projectPct=state.projects.length?Math.round(projectsWithTasks/state.projects.length*100):0;
+ $("#task-gauge-value").textContent=total?taskPct+"%":"—";
+ $("#project-gauge-value").textContent=state.projects.length?projectPct+"%":"—";
+ $("#task-gauge-caption").textContent=total?done+" of "+total+" tasks completed":"No tasks recorded";
+ $("#project-gauge-caption").textContent=state.projects.length?projectsWithTasks+" of "+state.projects.length+" projects have tasks":"No projects recorded";
+ $("#task-gauge").style.setProperty("--gauge-value",taskPct+"%");
+ $("#project-gauge").style.setProperty("--gauge-value",projectPct+"%");
  const ctx=$("#momentum-chart"),emptyEl=$("#momentum-empty");
  if(ctx&&window.Chart){const labels=state.projects.map(p=>p.name.slice(0,15));const values=state.projects.map(p=>state.tasks.filter(t=>t.project===p.id&&t.done).length);const max=state.projects.map(p=>state.tasks.filter(t=>t.project===p.id).length);if(momentumChart)momentumChart.destroy();momentumChart=new Chart(ctx,{type:"bar",data:{labels:labels.length?labels:["No projects"],datasets:[{label:"Completed",data:labels.length?values:[0],backgroundColor:"#b18b50",borderRadius:5,maxBarThickness:34},{label:"Remaining",data:labels.length?max.map((v,i)=>v-values[i]):[0],backgroundColor:"rgba(177,139,80,.17)",borderRadius:5,maxBarThickness:34}]},options:{...chartBase,scales:{x:{...chartBase.scales.x,stacked:true},y:{...chartBase.scales.y,stacked:true}}}});if(emptyEl)emptyEl.style.display=total?"none":"grid"}
  const c=$("#composition-chart"),ce=$("#composition-empty"),legend=$("#composition-legend");const counts=[state.projects.length,state.tasks.length,state.notes.length,state.docs.length,state.agents.length];const names=["Projects","Tasks","Knowledge","Documents","Agents"];const sum=counts.reduce((a,b)=>a+b,0);if(c&&window.Chart){if(compositionChart)compositionChart.destroy();compositionChart=new Chart(c,{type:"doughnut",data:{labels:names,datasets:[{data:sum?counts:[1],backgroundColor:["#b18b50","#788b79","#9b9a91","#8d9bb0","#c5ad87"],borderWidth:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,cutout:"72%",plugins:{legend:{display:false},tooltip:{enabled:!!sum}}}});if(ce)ce.style.display=sum?"none":"grid";if(legend)legend.innerHTML=names.map((n,i)=>'<span><i style="background:'+["#b18b50","#788b79","#9b9a91","#8d9bb0","#c5ad87"][i]+'"></i>'+n+' <b>'+counts[i]+'</b></span>').join("")}
