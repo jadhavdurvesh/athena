@@ -1,55 +1,67 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101114"><meta name="description" content="ATHENA — Strategic intelligence, with clarity and purpose.">
-<title>ATHENA — Glory to Athena</title>
+<meta name="theme-color" content="#f5f4f0"><meta name="description" content="ATHENA — a personal intelligence workspace.">
+<title>ATHENA — Intelligence Workspace</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github-dark.min.css">
-<link rel="stylesheet" href="/static/styles.css">
-</head>
-<body>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github.min.css"><link rel="stylesheet" href="/static/styles.css">
+</head><body>
 <div class="app-shell">
- <aside class="sidebar" id="sidebar">
-  <a class="brand" href="/" aria-label="ATHENA home"><span class="brand-emblem">A<span></span></span><span class="brand-copy"><b>ATHENA</b><small>GLORY TO ATHENA</small></span></a>
-  <button id="new-chat" class="new-chat" type="button"><i data-lucide="plus"></i><span>New conversation</span><kbd>⌘ K</kbd></button>
-  <nav class="side-nav" aria-label="Main navigation">
-   <div class="nav-label">WORKSPACE</div>
-   <a class="nav-item active" href="#" aria-current="page"><i data-lucide="messages-square"></i><span>Conversation</span><span class="nav-count">01</span></a>
-   <a class="nav-item" href="#recent"><i data-lucide="history"></i><span>Recent sessions</span></a>
-   <div class="nav-label nav-label-spaced">CAPABILITIES</div>
-   <div class="capability"><span class="cap-icon"><i data-lucide="calculator"></i></span><span><b>Calculation</b><small>Arithmetic &amp; expressions</small></span><span class="status-dot"></span></div>
-   <div class="capability"><span class="cap-icon"><i data-lucide="clock-3"></i></span><span><b>Chronos</b><small>Date &amp; time awareness</small></span><span class="status-dot"></span></div>
-   <div class="capability capability-muted"><span class="cap-icon"><i data-lucide="globe-2"></i></span><span><b>Knowledge</b><small>Web research</small></span><em>PLANNED</em></div>
-  </nav>
-  <div class="sidebar-bottom"><div class="sidebar-quote"><span class="quote-rule"></span><p>“The wise warrior<br>chooses the moment.”</p><small>ATHENA · STRATEGY &amp; WISDOM</small></div><div class="cloud-status"><span class="status-dot"></span> Cloud system <span class="version">v0.4</span></div></div>
- </aside>
- <main class="main">
-  <header class="topbar"><div class="topbar-left"><button id="sidebar-toggle" class="icon-button mobile-menu" aria-label="Toggle sidebar"><i data-lucide="panel-left"></i></button><span class="top-context">ATHENA <i data-lucide="chevron-right"></i> <small>Strategic intelligence</small></span></div><div class="topbar-right"><span class="model-status"><span class="status-dot"></span><span>NVIDIA</span><b>Nemotron 3.5 Super VL</b></span><button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle appearance"><i id="theme-glyph" data-lucide="sun"></i></button></div></header>
-  <section class="chat-wrap">
-   <div id="messages" class="messages" aria-live="polite">
-    <div id="welcome" class="welcome">
-     <div class="eyebrow"><span class="eyebrow-line"></span> AN INTELLIGENCE, NOT AN ORACLE <span class="eyebrow-line"></span></div>
-     <h1>Think with <em>purpose.</em></h1>
-     <p class="welcome-copy">A clear mind. A considered strategy. Room for extraordinary ideas.</p>
-     <div class="welcome-meta"><span class="meta-mark"></span> YOUR PRIVATE THINKING SPACE <span class="meta-separator">/</span> POWERED BY NEMOTRON</div>
-     <div class="prompt-section"><div class="section-heading"><span>CHOOSE A DIRECTION</span><span>01 — 05</span></div>
-      <div class="prompt-grid">
-       <button class="prompt-card" data-prompt="Help me develop a strategy for a complex project, including objectives, constraints, risks, and milestones."><span class="prompt-index">01</span><span class="prompt-icon"><i data-lucide="chess-knight"></i></span><span class="prompt-text"><b>Strategy</b><small>Plan with foresight</small></span><i class="prompt-arrow" data-lucide="arrow-up-right"></i></button>
-       <button class="prompt-card" data-prompt="Help me break down a difficult problem into clear steps and solve it systematically."><span class="prompt-index">02</span><span class="prompt-icon"><i data-lucide="crosshair"></i></span><span class="prompt-text"><b>Problem solving</b><small>Find the way through</small></span><i class="prompt-arrow" data-lucide="arrow-up-right"></i></button>
-       <button class="prompt-card" data-prompt="Calculate 125 multiplied by 48 and explain the result."><span class="prompt-index">03</span><span class="prompt-icon"><i data-lucide="sigma"></i></span><span class="prompt-text"><b>Mathematics</b><small>Make precision count</small></span><i class="prompt-arrow" data-lucide="arrow-up-right"></i></button>
-       <button class="prompt-card" data-prompt="Help me research a topic and organize the key findings, questions, and sources I should investigate."><span class="prompt-index">04</span><span class="prompt-icon"><i data-lucide="book-open"></i></span><span class="prompt-text"><b>Research</b><small>Go beyond the obvious</small></span><i class="prompt-arrow" data-lucide="arrow-up-right"></i></button>
-       <button class="prompt-card" data-prompt="Help me design and build a software project. Start by clarifying the requirements and architecture."><span class="prompt-index">05</span><span class="prompt-icon"><i data-lucide="code-2"></i></span><span class="prompt-text"><b>Creation</b><small>Turn thought into form</small></span><i class="prompt-arrow" data-lucide="arrow-up-right"></i></button>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div class="composer-area"><div class="composer-hint"><span>YOUR NEXT IDEA STARTS HERE</span><span><kbd>↵</kbd> TO SEND <kbd>SHIFT</kbd> + <kbd>↵</kbd> NEW LINE</span></div><div class="composer-dock"><form id="chat-form" class="composer"><textarea id="prompt" rows="1" maxlength="12000" placeholder="Ask ATHENA anything…" aria-label="Message ATHENA"></textarea><div class="composer-tools"><span class="composer-model"><span class="status-dot"></span> Nemotron</span><button id="send" class="send" type="submit" aria-label="Send message"><i data-lucide="arrow-up"></i></button></div></form></div><div class="composer-foot"><span>ATHENA CAN MAKE MISTAKES. VERIFY IMPORTANT INFORMATION.</span><span>INTELLIGENCE, WITH HUMILITY.</span></div></div>
-  </section>
-  <footer class="main-footer"><span class="footer-brand">ATHENA</span><span>GLORY TO ATHENA</span><span>WISDOM THROUGH CURIOSITY</span></footer>
- </main>
-</div>
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/highlight.min.js"></script><script src="/static/app.js"></script>
+<aside class="sidebar" id="sidebar">
+ <a class="brand" href="#" data-page="home"><span class="brand-emblem">A</span><span><b>ATHENA</b><small>INTELLIGENCE, IN PRACTICE</small></span></a>
+ <button class="new-chat" id="new-chat"><i data-lucide="plus"></i> New conversation <kbd>⌘ K</kbd></button>
+ <nav class="nav">
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-item active" data-page="home"><i data-lucide="layout-dashboard"></i> Overview</button>
+  <button class="nav-item" data-page="chat"><i data-lucide="messages-square"></i> Conversations</button>
+  <button class="nav-item" data-page="projects"><i data-lucide="layers-3"></i> Projects <span class="nav-count" id="project-count">0</span></button>
+  <button class="nav-item" data-page="knowledge"><i data-lucide="library"></i> Knowledge</button>
+  <div class="nav-label nav-spaced">INTELLIGENCE</div>
+  <button class="nav-item" data-page="agents"><i data-lucide="bot"></i> Agent studio</button>
+  <button class="nav-item" data-page="workflows"><i data-lucide="workflow"></i> Workflows</button>
+  <button class="nav-item" data-page="artifacts"><i data-lucide="file-pen-line"></i> Documents</button>
+  <div class="nav-label nav-spaced">SYSTEM</div>
+  <button class="nav-item" data-page="settings"><i data-lucide="settings-2"></i> Settings &amp; connections</button>
+ </nav>
+ <div class="sidebar-bottom"><div class="side-quote">“Wisdom begins with wonder.”<small>ATHENA · STRATEGY &amp; WISDOM</small></div><div class="cloud-status"><i class="status-dot"></i> Cloud runtime <span>v0.5</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div class="top-left"><button id="sidebar-toggle" class="icon-button mobile-menu" aria-label="Open navigation"><i data-lucide="panel-left"></i></button><div class="breadcrumbs"><b>ATHENA</b><i data-lucide="chevron-right"></i><span id="crumb">Overview</span></div></div><div class="top-right"><div class="model-pill"><i class="status-dot"></i><span>NVIDIA</span><b>Nemotron 3.5 Super VL</b></div><button id="command-open" class="command-trigger"><i data-lucide="search"></i><span>Quick search</span><kbd>⌘ K</kbd></button><button id="theme-toggle" class="icon-button" aria-label="Toggle appearance"><i data-lucide="sun"></i></button></div></header>
+<section class="viewport" id="viewport">
+<section class="page active" id="page-home">
+ <div class="page-head"><div><div class="eyebrow">YOUR INTELLIGENCE WORKSPACE</div><h1>Good morning.</h1><p class="lead">Bring your ideas, projects and questions into focus.</p></div><button class="primary-button" data-action="new-project"><i data-lucide="plus"></i> New project</button></div>
+ <div class="overview-grid">
+  <div class="welcome-panel"><div class="welcome-label"><span class="mini-seal">A</span> ATHENA INTELLIGENCE</div><h2>Think clearly.<br><em>Move deliberately.</em></h2><p>One place to explore ideas, develop strategy and turn thinking into meaningful work.</p><button class="text-action" data-page="chat">Start a conversation <i data-lucide="arrow-up-right"></i></button><div class="panel-watermark">Α</div></div>
+  <div class="focus-panel"><div class="panel-head"><span>YOUR WORKSPACE</span><i data-lucide="activity"></i></div><div class="metric"><strong id="metric-projects">0</strong><span>Active projects</span></div><div class="metric"><strong id="metric-tasks">0</strong><span>Open tasks</span></div><div class="metric"><strong id="metric-notes">0</strong><span>Knowledge notes</span></div><div class="focus-foot"><i class="status-dot"></i> Your workspace is stored in this browser</div></div>
+ </div>
+ <div class="section-row"><div><div class="eyebrow">A PLACE FOR EVERY KIND OF THINKING</div><h2>Explore your workspace</h2></div></div>
+ <div class="module-grid">
+  <button class="module-card" data-page="projects"><span class="module-icon"><i data-lucide="layers-3"></i></span><span class="module-title">Projects</span><span class="module-desc">Organize goals, milestones and tasks.</span><i class="module-arrow" data-lucide="arrow-up-right"></i></button>
+  <button class="module-card" data-page="knowledge"><span class="module-icon"><i data-lucide="library"></i></span><span class="module-title">Knowledge</span><span class="module-desc">Collect notes and working context.</span><i class="module-arrow" data-lucide="arrow-up-right"></i></button>
+  <button class="module-card" data-page="agents"><span class="module-icon"><i data-lucide="bot"></i></span><span class="module-title">Agent studio</span><span class="module-desc">Shape specialist assistants with instructions.</span><i class="module-arrow" data-lucide="arrow-up-right"></i></button>
+  <button class="module-card" data-page="workflows"><span class="module-icon"><i data-lucide="workflow"></i></span><span class="module-title">Workflows</span><span class="module-desc">Turn repeatable thinking into a process.</span><i class="module-arrow" data-lucide="arrow-up-right"></i></button>
+  <button class="module-card" data-page="artifacts"><span class="module-icon"><i data-lucide="file-pen-line"></i></span><span class="module-title">Documents</span><span class="module-desc">Draft and keep useful working documents.</span><i class="module-arrow" data-lucide="arrow-up-right"></i></button>
+ </div>
+ <div class="section-row recent-head"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recent projects</h2></div><button class="quiet-action" data-page="projects">All projects <i data-lucide="arrow-right"></i></button></div>
+ <div id="home-projects" class="project-list"></div>
+</section>
+<section class="page" id="page-chat">
+ <div class="page-head compact"><div><div class="eyebrow">CONVERSATION</div><h1>Think out loud.</h1><p class="lead">Reason through a question with ATHENA.</p></div><span class="connected-label"><i class="status-dot"></i> Model connected</span></div>
+ <div class="chat-layout"><div id="messages" class="messages" aria-live="polite"><div class="chat-empty"><span class="mini-seal large">A</span><h2>What shall we work through?</h2><p>Ask a question, test an idea or explore a problem.</p></div></div>
+ <div class="composer-area"><div class="composer-dock"><form id="chat-form"><textarea id="prompt" rows="1" maxlength="12000" placeholder="Message ATHENA…" aria-label="Message ATHENA"></textarea><button id="send" class="send" type="submit" aria-label="Send"><i data-lucide="arrow-up"></i></button></form></div><div class="composer-foot">ATHENA CAN MAKE MISTAKES. VERIFY IMPORTANT INFORMATION.</div></div></div>
+</section>
+<section class="page" id="page-projects"><div class="page-head"><div><div class="eyebrow">PLAN WITH INTENTION</div><h1>Projects</h1><p class="lead">Give your ambitions a structure and a next step.</p></div><button class="primary-button" data-action="new-project"><i data-lucide="plus"></i> New project</button></div><div id="projects-content" class="content-grid"></div></section>
+<section class="page" id="page-knowledge"><div class="page-head"><div><div class="eyebrow">A MEMORY YOU SHAPE</div><h1>Knowledge</h1><p class="lead">A personal collection of notes, ideas and useful context.</p></div><button class="primary-button" data-action="new-note"><i data-lucide="plus"></i> Add note</button></div><div class="notice"><i data-lucide="info"></i><span>Notes are saved in this browser. They are not yet automatically retrieved by the AI model.</span></div><div id="notes-content" class="notes-grid"></div></section>
+<section class="page" id="page-agents"><div class="page-head"><div><div class="eyebrow">SPECIALISTS, BUILT AROUND YOUR WORK</div><h1>Agent studio</h1><p class="lead">Create focused assistants with their own role and instructions.</p></div><button class="primary-button" data-action="new-agent"><i data-lucide="plus"></i> Create agent</button></div><div class="notice"><i data-lucide="shield-check"></i><span>Agents use the connected Nemotron model with custom instructions. They do not have independent tools or background autonomy yet.</span></div><div id="agents-content" class="content-grid"></div></section>
+<section class="page" id="page-workflows"><div class="page-head"><div><div class="eyebrow">MAKE GOOD WORK REPEATABLE</div><h1>Workflows</h1><p class="lead">Reusable playbooks that turn a vague task into clear steps.</p></div></div><div class="notice"><i data-lucide="info"></i><span>These are manual playbooks, not background automations. Scheduled triggers and external app actions are not connected yet.</span></div><div id="workflows-content" class="content-grid"></div></section>
+<section class="page" id="page-artifacts"><div class="page-head"><div><div class="eyebrow">THOUGHT, GIVEN FORM</div><h1>Documents</h1><p class="lead">Keep drafts, briefs and decisions close to your work.</p></div><button class="primary-button" data-action="new-doc"><i data-lucide="plus"></i> New document</button></div><div class="notice"><i data-lucide="info"></i><span>Documents are local browser drafts. Export and cloud sync will be added in a later phase.</span></div><div id="docs-content" class="notes-grid"></div></section>
+<section class="page" id="page-settings"><div class="page-head"><div><div class="eyebrow">THE SYSTEM BEHIND THE WORK</div><h1>Settings &amp; connections</h1><p class="lead">Understand what ATHENA can access today.</p></div></div><div class="settings-list"><div class="setting-row"><span class="setting-icon"><i data-lucide="brain-circuit"></i></span><span><b>Nemotron inference</b><small>Hosted by NVIDIA · configured through Render</small></span><span class="setting-state good">CONNECTED</span></div><div class="setting-row"><span class="setting-icon"><i data-lucide="calculator"></i></span><span><b>Calculator &amp; local time</b><small>Server-side tools available to the model</small></span><span class="setting-state good">ACTIVE</span></div><div class="setting-row"><span class="setting-icon"><i data-lucide="globe"></i></span><span><b>Web research</b><small>No search provider connected</small></span><span class="setting-state">NOT CONNECTED</span></div><div class="setting-row"><span class="setting-icon"><i data-lucide="hard-drive"></i></span><span><b>Persistent cloud storage</b><small>Workspace data currently lives in this browser</small></span><span class="setting-state">LOCAL ONLY</span></div><div class="setting-row"><span class="setting-icon"><i data-lucide="paperclip"></i></span><span><b>File analysis</b><small>PDF and document ingestion not configured</small></span><span class="setting-state">NOT CONNECTED</span></div></div></section>
+</section>
+<footer class="main-footer"><span>ATHENA</span><span>GLORY TO ATHENA</span><span>WISDOM THROUGH CURIOSITY</span></footer>
+</main></div>
+<div class="modal-backdrop" id="modal" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><div><div class="eyebrow" id="modal-kicker">WORKSPACE</div><h2 id="modal-title">Create</h2></div><button class="icon-button" id="modal-close" aria-label="Close"><i data-lucide="x"></i></button></div><form id="modal-form"><div id="modal-fields"></div><div class="modal-actions"><button type="button" class="quiet-action" id="modal-cancel">Cancel</button><button class="primary-button" type="submit">Save</button></div></form></div></div>
+<div class="command-backdrop" id="command" hidden><div class="command-box"><div class="command-input"><i data-lucide="search"></i><input id="command-query" placeholder="Go to a workspace or create something…"><kbd>ESC</kbd></div><div id="command-results"></div></div></div>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script><script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script><script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/highlight.min.js"></script><script src="/static/app.js"></script>
 </body></html>
