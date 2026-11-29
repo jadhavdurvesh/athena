@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: athena
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120
+    healthCheckPath: /health
+    envVars:
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_MODEL
+        value: nvidia/nemotron-3.5-super-vl-120b-a12b
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata
+      - key: NVIDIA_REASONING_EFFORT
+        value: low
