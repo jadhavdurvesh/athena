@@ -80,8 +80,9 @@ def chat_completion(clean,provider="nvidia",model=None,agent_instructions=""):
     messages=[{"role":"system","content":system}]+clean
     client=get_client(provider); selected=model_for(provider,model)
     for _ in range(5):
-        response=client.chat.completions.create(model=selected,messages=messages,tools=TOOLS,tool_choice="auto",parallel_tool_calls=False,
-            reasoning_effort=os.getenv("NVIDIA_REASONING_EFFORT","low") if provider=="nvidia" else None,max_tokens=8192,stream=False)
+        request_args={"model":selected,"messages":messages,"tools":TOOLS,"tool_choice":"auto","parallel_tool_calls":False,"max_tokens":8192,"stream":False}
+        if provider=="nvidia": request_args["reasoning_effort"]=os.getenv("NVIDIA_REASONING_EFFORT","low")
+        response=client.chat.completions.create(**request_args)
         msg=response.choices[0].message
         if not msg.tool_calls: return {"reply":msg.content or "The model returned an empty response.","provider":provider,"model":selected}
         assistant={"role":"assistant","content":msg.content,"tool_calls":[c.model_dump(exclude_none=True) for c in msg.tool_calls]}
