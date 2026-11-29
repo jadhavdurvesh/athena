@@ -153,7 +153,9 @@ def chat():
                 tool_choice="auto",
                 parallel_tool_calls=False,
                 reasoning_effort=os.getenv("NVIDIA_REASONING_EFFORT", "low"),
-                max_tokens=2048,
+                # Nemotron reasoning tokens count toward this budget. Keep it
+                # above 4096 so reasoning does not consume the entire response.
+                max_tokens=8192,
                 stream=False,
             )
             message = response.choices[0].message
@@ -164,11 +166,15 @@ def chat():
                     "model": MODEL,
                 })
 
-            messages.append({
+            assistant_turn = {
                 "role": "assistant",
                 "content": message.content,
                 "tool_calls": [call.model_dump(exclude_none=True) for call in message.tool_calls],
-            })
+            }
+            reasoning_content = getattr(message, "reasoning_content", None)
+            if reasoning_content:
+                assistant_turn["reasoning_content"] = reasoning_content
+            messages.append(assistant_turn)
 
             for call in message.tool_calls:
                 try:
