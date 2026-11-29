@@ -1,4 +1,4 @@
-import ast, csv, io, json, operator, os
+import ast, csv, io, json, operator, os, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from dotenv import load_dotenv
@@ -155,7 +155,46 @@ def extract_file():
         return jsonify({"filename":name,"text":text[:50000],"truncated":len(text)>50000,"characters":len(text)})
     except Exception as exc: return jsonify({"error":"Could not extract this file: "+str(exc)[:300]}),422
 
-@app.errorhandler(413)
+
+def nvidia_post(path, payload):
+    key=os.getenv("NVIDIA_API_KEY")
+    if not key: raise RuntimeError("NVIDIA_API_KEY is not configured.")
+    req=urllib.request.Request("https://integrate.api.nvidia.com"+path,data=json.dumps(payload).encode(),
+        headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},method="POST")
+    with urllib.request.urlopen(req,timeout=60) as response: return json.loads(response.read().decode())
+
+@app.post("/api/nvidia/embed")
+def nvidia_embed():
+    payload=request.get_json(silent=True) or {}
+    inputs=payload.get("input")
+    if not isinstance(inputs,(str,list)) or not inputs or (isinstance(inputs,list) and (len(inputs)>32 or not all(isinstance(x,str) for x in inputs))):
+        return jsonify({"error":"Provide input text or an array of up to 32 text passages."}),400
+    mode=payload.get("input_type","passage")
+    if mode not in ("query","passage"): return jsonify({"error":"input_type must be query or passage."}),400
+    try:
+        data=nvidia_post("/v1/embeddings",{"model":"nvidia/nemotron-3.5-embed-1b","input":inputs,"input_type":mode,"encoding_format":"float"})
+        return jsonify({"model":"nvidia/nemotron-3.5-embed-1b","data":data.get("data",[]),"usage":data.get("usage")})
+    except Exception as exc:
+        app.logger.exception("Embedding request failed")
+        return jsonify({"error":str(exc)[:400]}),502
+
+@app.post("/api/nvidia/rerank")
+def nvidia_rerank():
+    payload=request.get_json(silent=True) or {}
+    query=payload.get("query")
+    passages=payload.get("passages")
+    if not isinstance(query,str) or not query.strip() or not isinstance(passages,list) or not passages or len(passages)>32:
+        return jsonify({"error":"Provide a query and 1–32 passages."}),400
+    if any(not isinstance(p,str) or len(p)>12000 for p in passages): return jsonify({"error":"Each passage must be text up to 12,000 characters."}),400
+    try:
+        data=nvidia_post("/v1/retrieval/nvidia/nemotron-3.5-rerank-8b/reranking",{
+            "model":"nvidia/nemotron-3.5-rerank-8b","query":{"text":query},
+            "passages":[{"text":p} for p in passages]})
+        return jsonify({"model":"nvidia/nemotron-3.5-rerank-8b","rankings":data.get("rankings",[])})
+    except Exception as exc:
+        app.logger.exception("Reranking request failed")
+        return jsonify({"error":str(exc)[:400]}),502
+\n@app.errorhandler(413)
 def too_large(_): return jsonify({"error":"Upload exceeds 8 MB."}),413
 
 if __name__=="__main__": app.run(host="0.0.0.0",port=int(os.getenv("PORT","10000")))
