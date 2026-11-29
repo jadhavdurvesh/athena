@@ -1,67 +1,73 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101114">
+  <meta name="theme-color" content="#f4f1e9">
   <meta name="description" content="ATHENA — an experimental cloud AI agent. Glory to Athena.">
   <title>ATHENA — Glory to Athena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/styles/github.min.css">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="/" aria-label="ATHENA home">
-        <div class="brand-mark">A</div>
-        <div>
-          <div class="brand-name">ATHENA</div>
-          <div class="brand-sub">Glory to Athena.</div>
-        </div>
+        <div class="brand-mark"><span>Α</span></div>
+        <div class="brand-copy"><div class="brand-name">ATHENA</div><div class="brand-sub">Glory to Athena.</div></div>
       </a>
-      <button id="new-chat" class="new-chat" type="button"><span aria-hidden="true">＋</span> New conversation</button>
+      <button id="new-chat" class="new-chat" type="button"><span class="plus">＋</span> New conversation</button>
       <div class="sidebar-section">
-        <div class="section-label">AVAILABLE TOOLS</div>
-        <div class="tool-chip"><span>▦</span> Calculator</div>
-        <div class="tool-chip"><span>◷</span> Local time</div>
+        <div class="section-heading">YOUR WORKSPACE</div>
+        <div class="workspace-note"><span class="workspace-glyph">✧</span><span>Conversations are saved in this browser.</span></div>
       </div>
-      <div class="sidebar-bottom">
-        <span class="status-dot"></span>
-        <span>Cloud prototype</span>
-        <span class="version">v0.1.0</span>
+      <div class="sidebar-section tools-section">
+        <div class="section-heading">CAPABILITIES</div>
+        <div class="tool-row"><span class="tool-icon">⌗</span><span><b>Calculator</b><small>Arithmetic &amp; expressions</small></span><i class="capability-dot"></i></div>
+        <div class="tool-row"><span class="tool-icon">◷</span><span><b>Local time</b><small>Date &amp; time awareness</small></span><i class="capability-dot"></i></div>
       </div>
+      <div class="sidebar-quote"><span class="quote-mark">“</span><p>Wisdom begins in wonder.</p><small>— A thought for the curious</small></div>
+      <div class="sidebar-bottom"><span class="status-dot"></span><span>Cloud prototype</span><span class="version">v0.2.0</span></div>
     </aside>
-
     <main class="main">
       <header class="topbar">
-        <div class="mobile-brand">ATHENA <span>· Glory to Athena.</span></div>
-        <div class="model-pill"><span class="green-dot"></span> Nemotron 3.5 Super VL</div>
+        <div class="mobile-brand"><span class="mobile-mark">Α</span><span>ATHENA</span></div>
+        <div class="topbar-right">
+          <div class="model-pill"><span class="green-dot"></span><span>Nemotron 3.5 Super VL</span></div>
+          <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch colour theme" title="Switch colour theme"><span id="theme-glyph">☾</span></button>
+        </div>
       </header>
-
       <section class="chat-wrap">
         <div id="messages" class="messages" aria-live="polite">
           <div id="welcome" class="welcome">
-            <div class="welcome-symbol">Α</div>
-            <div class="eyebrow">ATHENA · EXPERIMENTAL INTELLIGENCE</div>
-            <h1>Glory to Athena.</h1>
-            <p>Your cloud-based AI agent, powered by NVIDIA Nemotron.</p>
+            <div class="welcome-crest"><span>Α</span><i></i></div>
+            <div class="eyebrow">A QUIETER KIND OF INTELLIGENCE</div>
+            <h1>Good to have you here.</h1>
+            <p>Ask freely. Explore deeply. Let curiosity lead.</p>
             <div class="suggestions">
-              <button class="suggestion" data-prompt="Calculate 125 multiplied by 48.">Calculate 125 × 48 <span>↗</span></button>
-              <button class="suggestion" data-prompt="What time is it right now?">Check the current time <span>↗</span></button>
-              <button class="suggestion" data-prompt="Explain how an AI agent uses tools.">Explore AI agents <span>↗</span></button>
+              <button class="suggestion" data-prompt="Calculate 125 multiplied by 48."><span class="suggestion-icon">⌗</span><span><b>Make a calculation</b><small>125 × 48</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" data-prompt="What time is it right now in India?"><span class="suggestion-icon">◷</span><span><b>Ask the time</b><small>Current local time</small></span><span class="suggestion-arrow">↗</span></button>
+              <button class="suggestion" data-prompt="Explain how an AI agent uses tools."><span class="suggestion-icon">✧</span><span><b>Explore an idea</b><small>How AI agents work</small></span><span class="suggestion-arrow">↗</span></button>
             </div>
           </div>
         </div>
-
         <div class="composer-area">
           <form id="chat-form" class="composer">
             <textarea id="prompt" rows="1" maxlength="12000" placeholder="Message ATHENA…" aria-label="Message ATHENA"></textarea>
-            <button id="send" class="send" type="submit" aria-label="Send message">↑</button>
+            <button id="send" class="send" type="submit" aria-label="Send message"><span>↑</span></button>
           </form>
-          <div class="disclaimer">ATHENA is experimental. Verify important information. Web search and persistent server-side memory are not enabled.</div>
+          <div class="composer-meta"><span>↵ Send</span><span>⇧ ↵ New line</span><span class="disclaimer">ATHENA can make mistakes. Verify important information.</span></div>
         </div>
       </section>
+      <footer class="main-footer"><span>ATHENA</span><span>Built for clarity, guided by curiosity.</span></footer>
     </main>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.11.1/lib/highlight.min.js"></script>
   <script src="/static/app.js"></script>
 </body>
 </html>
